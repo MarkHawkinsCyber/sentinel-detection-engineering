@@ -1,0 +1,22 @@
+{
+  "name": "Azure network security group rule write",
+  "platform": "Microsoft Sentinel scheduled analytics",
+  "status": "lab-not-tenant-tested",
+  "source_tables": [
+    "AzureActivity"
+  ],
+  "severity_suggestion": "Medium",
+  "mitre_tactics": [
+    "DefenseEvasion"
+  ],
+  "mitre_techniques_indicative": [
+    "T1562.007"
+  ],
+  "query_frequency_minutes_suggestion": 15,
+  "query_period_minutes_suggestion": 60,
+  "alert_logic_suggestion": "Every matching successful rule write; review change context",
+  "entity_fields_for_manual_mapping": {
+    "IP": "CallerIpAddress"
+  },
+  "deployment_format": "DOCUMENTATION ONLY \u2014 NOT AN ARM OR API RULE"
+}

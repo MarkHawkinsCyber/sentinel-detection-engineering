@@ -1,0 +1,17 @@
+# Keep sensitive data and local development outputs out of public repositories.
+.env
+.env.*
+!.env.example
+secrets/
+private/
+real-data/
+*.pem
+*.pfx
+*.key
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

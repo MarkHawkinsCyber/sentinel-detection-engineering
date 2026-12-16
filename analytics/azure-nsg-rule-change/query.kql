@@ -1,0 +1,9 @@
+// NSG securityRules/write can be an approved change or unwanted exposure.
+AzureActivity
+| where TimeGenerated >= ago(1h)
+| where OperationNameValue contains "/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE"
+| where ActivityStatusValue in~ ("Succeeded", "Success")
+| project TimeGenerated, SubscriptionId, ResourceGroup, ResourceId,
+          Caller, CallerIpAddress, OperationNameValue,
+          ActivityStatusValue, CorrelationId
+| order by TimeGenerated desc

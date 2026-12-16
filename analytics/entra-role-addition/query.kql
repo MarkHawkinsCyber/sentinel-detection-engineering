@@ -1,0 +1,12 @@
+// Audit Entra role membership addition; PIM naming can vary by event type.
+AuditLogs
+| where TimeGenerated >= ago(1h)
+| where OperationName contains "Add member to role"
+| extend ActorUPN=tostring(InitiatedBy.user.userPrincipalName),
+         ActorApp=tostring(InitiatedBy.app.displayName)
+| extend Actor=iff(isnotempty(ActorUPN), ActorUPN, ActorApp)
+| mv-expand Target = TargetResources
+| extend TargetName=tostring(Target.displayName), TargetId=tostring(Target.id)
+| project TimeGenerated, OperationName, Result, Actor, TargetName,
+          TargetId, CorrelationId
+| order by TimeGenerated desc

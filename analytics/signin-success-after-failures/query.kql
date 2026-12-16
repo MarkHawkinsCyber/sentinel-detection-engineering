@@ -1,0 +1,19 @@
+// Same account/IP: repeated failed logons followed by a successful sign-in.
+// This is a correlation heuristic, not proof of credential compromise.
+let Failures = SigninLogs
+| where TimeGenerated >= ago(1h)
+| where tostring(ResultType) != "0"
+| where isnotempty(UserPrincipalName) and isnotempty(IPAddress)
+| summarize FailureCount=count(), LastFailure=max(TimeGenerated)
+           by UserPrincipalName, IPAddress
+| where FailureCount >= 5;
+SigninLogs
+| where TimeGenerated >= ago(1h)
+| where tostring(ResultType) == "0"
+| project SuccessTime=TimeGenerated, UserPrincipalName, IPAddress,
+          AppDisplayName, ConditionalAccessStatus
+| join kind=inner (Failures) on UserPrincipalName, IPAddress
+| where SuccessTime between (LastFailure .. (LastFailure + 15m))
+| project SuccessTime, UserPrincipalName, IPAddress,
+          FailureCount, LastFailure, AppDisplayName, ConditionalAccessStatus
+| order by SuccessTime desc

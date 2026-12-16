@@ -1,0 +1,21 @@
+{
+  "name": "Microsoft Entra role membership change",
+  "platform": "Microsoft Sentinel scheduled analytics",
+  "status": "lab-not-tenant-tested",
+  "source_tables": [
+    "AuditLogs"
+  ],
+  "severity_suggestion": "High",
+  "mitre_tactics": [
+    "PrivilegeEscalation",
+    "Persistence"
+  ],
+  "mitre_techniques_indicative": [
+    "T1098.003"
+  ],
+  "query_frequency_minutes_suggestion": 15,
+  "query_period_minutes_suggestion": 60,
+  "alert_logic_suggestion": "Every matching audit event; suppress approved change records after validation",
+  "entity_fields_for_manual_mapping": {},
+  "deployment_format": "DOCUMENTATION ONLY \u2014 NOT AN ARM OR API RULE"
+}

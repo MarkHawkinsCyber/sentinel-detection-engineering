@@ -1,0 +1,23 @@
+{
+  "name": "Repeated Windows logon failures to a host",
+  "platform": "Microsoft Sentinel scheduled analytics",
+  "status": "lab-not-tenant-tested",
+  "source_tables": [
+    "SecurityEvent"
+  ],
+  "severity_suggestion": "Medium",
+  "mitre_tactics": [
+    "CredentialAccess"
+  ],
+  "mitre_techniques_indicative": [
+    "T1110"
+  ],
+  "query_frequency_minutes_suggestion": 10,
+  "query_period_minutes_suggestion": 60,
+  "alert_logic_suggestion": "At least 12 4625 events from one IP to one host per 10-minute bucket",
+  "entity_fields_for_manual_mapping": {
+    "IP": "IpAddress",
+    "Host": "Computer"
+  },
+  "deployment_format": "DOCUMENTATION ONLY \u2014 NOT AN ARM OR API RULE"
+}

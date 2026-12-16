@@ -1,0 +1,22 @@
+{
+  "name": "Microsoft Entra password spray candidate",
+  "platform": "Microsoft Sentinel scheduled analytics",
+  "status": "lab-not-tenant-tested",
+  "source_tables": [
+    "SigninLogs"
+  ],
+  "severity_suggestion": "Medium",
+  "mitre_tactics": [
+    "CredentialAccess"
+  ],
+  "mitre_techniques_indicative": [
+    "T1110.003"
+  ],
+  "query_frequency_minutes_suggestion": 10,
+  "query_period_minutes_suggestion": 60,
+  "alert_logic_suggestion": "At least 15 failed sign-ins across 5 accounts per source IP in a 10-minute bucket",
+  "entity_fields_for_manual_mapping": {
+    "IP": "IPAddress"
+  },
+  "deployment_format": "DOCUMENTATION ONLY \u2014 NOT AN ARM OR API RULE"
+}

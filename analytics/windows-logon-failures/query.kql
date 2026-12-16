@@ -1,0 +1,13 @@
+// Windows failed logons (4625), grouped by source and destination host.
+// Tune per host type and validate SecurityEvent ingestion coverage.
+SecurityEvent
+| where TimeGenerated >= ago(1h)
+| where EventID == 4625
+| where isnotempty(IpAddress) and IpAddress !in ("-", "127.0.0.1", "::1")
+| summarize FailureCount=count(), UniqueAccounts=dcount(Account),
+            AccountSamples=make_set(Account, 10),
+            FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated)
+            by IpAddress, Computer, bin(TimeGenerated, 10m)
+| where FailureCount >= 12
+| project TimeGenerated, IpAddress, Computer, FailureCount,
+          UniqueAccounts, AccountSamples, FirstSeen, LastSeen
